@@ -1,0 +1,147 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Roboto', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  color: #333;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 200%; height: 200%;
+  background: linear-gradient(45deg, #fceabb, #f8b500, #ff8a80, #ffc1e3);
+  background-size: 400% 400%;
+  animation: bgmove 20s ease infinite;
+  z-index: -3;
+}
+
+@keyframes bgmove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.raindrop {
+  position: absolute;
+  top: -100px;
+  width: 2px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.6);
+  animation: rainfall linear infinite;
+}
+
+@keyframes rainfall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.flash {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  animation: lightning 10s infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes lightning {
+  0%, 20%, 23%, 30%, 32%, 100% { opacity: 0; }
+  21%, 31% { opacity: 1; }
+}
+
+.heart {
+  position: fixed;
+  top: -2em;
+  font-size: 1.5rem;
+  color: pink;
+  animation: fallHeart linear infinite;
+  z-index: 1;
+}
+
+@keyframes fallHeart {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  overflow-y: auto;
+  height: 90vh;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  text-align: center;
+  color: #e91e63;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.heartbig {
+  text-align: center;
+  font-size: 3rem;
+  color: #e91e63;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.image {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.letter {
+  padding: 0 10px;
+  font-size: 1rem;
+  line-height: 1.7;
+  text-align: justify;
+  white-space: pre-line;
+  border-left: 3px solid #e91e63;
+  padding-left: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.signature {
+  text-align: right;
+  margin-top: 30px;
+  font-size: 1.1rem;
+  font-style: italic;
+  padding: 0 10px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  .letter, .signature { font-size: 0.95rem; }
+  .container { padding: 20px 15px; height: 85vh; }
+}
