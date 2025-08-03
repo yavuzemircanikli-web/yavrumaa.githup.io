@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yaren’e Aşk Fırtınası</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    /* Stil kodları... */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      color: #333;
+      position: relative;
+      background: #fff;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 200%; height: 200%;
+      background: linear-gradient(45deg, #fceabb, #f8b500, #ff8a80, #ffc1e3);
+      background-size: 400% 400%;
+      animation: bgmove 20s ease infinite;
+      z-index: -3;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .flash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      opacity: 0;
+      animation: lightning 10s infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes lightning {
+      0%, 20%, 23%, 30%, 32%, 100% { opacity: 0; }
+      21%, 31% { opacity: 1; }
+    }
+    .heartbig {
+      text-align: center;
+      font-size: 3rem;
+      color: #e91e63;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      display: none;
+      animation: fadeIn 2s ease-in-out forwards;
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      text-align: center;
+      color: #e91e63;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .image {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .image img {
+      width: 100%;
+      border-radius: 12px;
+    }
+    .letter {
+      padding: 0 10px;
+      font-size: 1rem;
+      line-height: 1.7;
+      text-align: justify;
+      white-space: pre-line;
+      border-left: 3px solid #e91e63;
+      padding-left: 10px;
+    }
+    .signature {
+      text-align: right;
+      margin-top: 30px;
+      font-size: 1.1rem;
+      font-style: italic;
+      padding: 0 10px;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: #888;
+    }
+    #openBtn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 20px 40px;
+      font-size: 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(233,30,99,0.7);
+      transition: background 0.3s ease;
+      z-index: 20;
+    }
+    #openBtn:hover {
+      background: #d81b60;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .letter, .signature { font-size: 0.95rem; }
+      .container { padding: 20px 15px; max-height: 70vh; }
+      #openBtn { font-size: 1.2rem; padding: 15px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <button id="openBtn">Mektubu Aç</button>
+  <div class="flash"></div>
+
+  <div class="container" id="letterContainer">
+    <h1>Yaren’e Aşk Fırtınam</h1>
+    <div class="heartbig">❤</div>
+    <div class="image">
+      <img src="yavrum.png" alt="Aşk Görsel" />
+    </div>
+    <div class="letter" id="animated-text"></div>
+    <div class="signature">Sonsuza dek senin,<br>Yavuz</div>
+    <div class="footer">© 2025 Kalpten Kalbe</div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="yavrum.mp3" type="audio/mpeg" />
+    Tarayıcınız audio elementini desteklemiyor.
+  </audio>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const container = document.getElementById('letterContainer');
+    const animatedText = document.getElementById('animated-text');
+    const bgMusic = document.getElementById('bgMusic');
+
+    const text = `Sevgili Yaren,\n\n
+Bazı anlar vardır ya hani... Zaman durur, dünya susar, sadece bir bakış konuşur. 
+İşte seninle tanıştığımız o an, benim için öyleydi. Kalbim ilk defa bu kadar net konuşmuştu: "İşte bu o..." demişti.\n\n
+Sana anlatmak istediğim o kadar çok şey var ki... Ama kelimeler bazen yetersiz kalıyor. 
+Çünkü sen sıradan bir his değilsin. Sen içime işleyen bir şarkı, 
+unutulmaz bir anı, yarım kalmış bir dua gibisin... Ve ben her gün o duanın kabul olmuş haliyle yaşıyorum.\n\n
+Gözlerinin içine her baktığımda, tüm karmaşalar susuyor içimde. 
+Senin varlığınla hayat daha anlamlı, daha sabırlı, daha huzurlu...\n
+Biliyor musun, bazen sadece sesini duymak yetiyor. Bazen ismini fısıldamak. 
+Sadece "Yaren" demek bile kalbimde çiçekler açtırıyor.\n\n
+Sana yazdığım her kelime, içimin aynası. Çünkü içimde sen varsın. 
+Her duygumun içinde sen varsın. Kalbim artık sadece bana ait değil. 
+Onun içinde sana ait koca bir şehir kuruldu. Girişinde senin adın yazılı.\n\n
+Senin gülüşünle uyanmak istiyorum bir sabah. Saçlarını dağıtan rüzgârı kıskanmak istiyorum. 
+Seninle susmayı, seninle gülmeyi, seninle yaşlanmayı istiyorum.\n\n
+Ve en çok da senin yanında kendim olmayı seviyorum.\n
+Yorulduğumda sırtımı yaslayabileceğim yer senin yüreğin olsun istiyorum. 
+Çünkü o yürekte ben huzur buluyorum.\n\n
+Bu mektup, sadece bir kâğıt parçası değil... Bu mektup, sana akan kalbimdir. 
+Seninle yaşamak istediğim ömür boyu hikâyemin ilk sayfasıdır.\n\n
+İçimde hep sakladığım bir cümle var:\n
+“Seni düşündüğümde dünya bile güzel bir yer oluyor.”\n\n
+Ne olursa olsun, nerede olursak olalım...\n
+Ellerimizi bırakmasın zaman. Gözlerimiz başka yöne dönmesin. Kalplerimiz hep aynı anda atsın...\n\n
+Seni kelimelerin bittiği yerden seviyorum.\n\n
+Sonsuz sevgilerle,\nYavuz`;
+
+    function typeWriter(text, i = 0) {
+      if (i < text.length) {
+        animatedText.textContent += text.charAt(i);
+        container.scrollTop = container.scrollHeight; // otomatik kaydırma
+        setTimeout(() => typeWriter(text, i + 1), 40);
+      }
+    }
+
+    openBtn.addEventListener('click', () => {
+      openBtn.style.display = 'none';
+      container.style.display = 'block';
+      bgMusic.play().catch(() => {
+        // Eğer otomatik başlamazsa sessiz kal
+        console.log('Müzik otomatik başlamadı, kullanıcı etkileşimi gerekebilir.');
+      });
+      typeWriter(text);
+    });
+  </script>
+</body>
+</html>
